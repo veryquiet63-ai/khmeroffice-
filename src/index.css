@@ -1,0 +1,211 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Kantumruy Pro", "Noto Sans Khmer", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-word: #185ABD;
+  --color-word-dark: #10418A;
+  --color-excel: #107C41;
+  --color-excel-dark: #0A5A2F;
+  --color-ppt: #C43E1C;
+  --color-ppt-dark: #9B2E12;
+  --color-pdf: #B91C1C;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: "Kantumruy Pro", "Noto Sans Khmer", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Crisp subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}
+
+/* Word A4 paper editor */
+.word-a4-page {
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  outline: none;
+  line-height: 1.75;
+  font-size: 14px;
+  transform-origin: top center;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 820px) {
+  .word-a4-page {
+    width: 100%;
+    min-height: 68vh;
+    padding: 20px !important;
+    transform: none !important;
+  }
+}
+
+.word-a4-page table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+}
+.word-a4-page td,
+.word-a4-page th {
+  border: 1px solid #9ca3af;
+  padding: 6px 10px;
+  vertical-align: top;
+}
+.word-a4-page th {
+  background-color: #f3f4f6;
+  font-weight: 600;
+}
+.word-a4-page img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+.word-a4-page h1 {
+  font-size: 1.65em;
+  font-weight: 700;
+  margin-bottom: 0.45em;
+  line-height: 1.35;
+}
+.word-a4-page h2 {
+  font-size: 1.32em;
+  font-weight: 700;
+  margin-top: 0.8em;
+  margin-bottom: 0.35em;
+  line-height: 1.4;
+}
+.word-a4-page h3 {
+  font-size: 1.12em;
+  font-weight: 600;
+  margin-top: 0.6em;
+  margin-bottom: 0.25em;
+}
+.word-a4-page ul {
+  list-style-type: disc;
+  padding-left: 1.6rem;
+  margin: 0.5rem 0;
+}
+.word-a4-page ol {
+  list-style-type: decimal;
+  padding-left: 1.6rem;
+  margin: 0.5rem 0;
+}
+.word-a4-page a {
+  color: #185abd;
+  text-decoration: underline;
+}
+.word-a4-page hr {
+  border: none;
+  border-top: 1px solid #cbd5e1;
+  margin: 16px 0;
+}
+
+/* Faithful docx-preview overrides so imported .docx pages sit neatly on our canvas */
+.docx-faithful-host .docx-wrapper {
+  background: transparent !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.docx-faithful-host .docx-wrapper > section.docx {
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(15, 23, 42, 0.06) !important;
+  margin-bottom: 0 !important;
+  background: #ffffff !important;
+  color: #111827 !important;
+  outline: none;
+}
+.docx-faithful-host .docx-wrapper > section.docx[contenteditable="true"]:focus {
+  box-shadow: 0 0 0 2px rgba(24, 90, 189, 0.45), 0 4px 18px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Excel grid sticky precision */
+.sheet-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+/* Print output cleanly prints ONLY active document / slides / PDF pages */
+@media print {
+  @page {
+    margin: 10mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-root,
+  .print-only-root * {
+    visibility: visible !important;
+  }
+  .print-only-root {
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    transform: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+  .docx-faithful-host .docx-wrapper > section.docx {
+    box-shadow: none !important;
+    page-break-after: always;
+    margin: 0 !important;
+  }
+  .word-a4-page {
+    width: 100% !important;
+    min-height: auto !important;
+    box-shadow: none !important;
+    transform: none !important;
+    padding: 12mm !important;
+  }
+  .print-slide-page {
+    page-break-after: always;
+    box-shadow: none !important;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 12mm;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ខ្មែរ Office 2026",
+  "description": "កម្មវិធីការិយាល័យទំនើបសម្រាប់ឯកសារ Word, Excel, Slides និង PDF ដោយរក្សាទម្រង់ដើម និងរូបមន្ត 100%",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

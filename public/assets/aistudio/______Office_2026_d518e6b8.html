@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="km" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ខ្មែរ Office 2026 - កម្មវិធីការិយាល័យទំនើប</title>
+  <meta name="theme-color" content="#185ABD" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ខ្មែរ Office" />
+
+  <!-- Google Fonts for Khmer Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Hanuman:wght@400;700&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Moul&family=Noto+Sans+Khmer:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Universal Document Parsers: Mammoth (.docx) & SheetJS (.xlsx/.xls/.csv) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Kantumruy Pro"', '"Noto Sans Khmer"', 'sans-serif'],
+            moul: ['"Moul"', 'serif'],
+            battambang: ['"Battambang"', 'sans-serif'],
+            hanuman: ['"Hanuman"', 'serif'],
+          },
+          colors: {
+            word: { DEFAULT: '#185ABD', dark: '#103f8a', light: '#EBF3FC' },
+            excel: { DEFAULT: '#107C41', dark: '#0b5a2f', light: '#E8F5E9' },
+            ppt: { DEFAULT: '#C43E1C', dark: '#9e2e12', light: '#FDECE8' },
+            copilot: { DEFAULT: '#4F46E5', dark: '#3730A3' },
+            fluent: {
+              bg: '#F3F2F1',
+              surface: '#FFFFFF',
+              border: '#E1DFDD',
+              darkBg: '#1B1A19',
+              darkSurface: '#252423',
+              darkBorder: '#3B3A39',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Typography & Smooth Scroll */
+    body {
+      font-family: 'Kantumruy Pro', 'Noto Sans Khmer', sans-serif;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.5); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(107, 114, 128, 0.8); }
+
+    /* Ribbon Button Styles */
+    .ribbon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.5rem;
+      border-radius: 0.375rem;
+      font-size: 0.78rem;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ribbon-btn:hover { background-color: rgba(0, 0, 0, 0.06); }
+    .dark .ribbon-btn:hover { background-color: rgba(255, 255, 255, 0.1); }
+    .ribbon-btn.active { background-color: rgba(24, 90, 189, 0.14); color: #185ABD; font-weight: 600; }
+    .dark .ribbon-btn.active { background-color: rgba(96, 165, 250, 0.22); color: #60A5FA; }
+
+    /* Word A4 Paper Canvas */
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 22mm 20mm;
+      margin: 0 auto;
+      background: #FFFFFF;
+      color: #111827;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      border-radius: 2px;
+      outline: none;
+      line-height: 1.75;
+      font-size: 14px;
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+    }
+    @media (max-width: 768px) {
+      .a4-page {
+        width: 100%;
+        min-height: 75vh;
+        padding: 16px;
+        transform: none !important;
+      }
+    }
+    .a4-page table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    .a4-page td, .a4-page th { border: 1px solid #9CA3AF; padding: 6px 10px; }
+    .a4-page img { max-width: 100%; height: auto; border-radius: 4px; }
+    .a4-page h1 { font-size: 1.75em; font-weight: 700; margin-bottom: 0.4em; }
+    .a4-page h2 { font-size: 1.4em; font-weight: 700; margin-bottom: 0.35em; }
+    .a4-page ul { list-style-type: disc; padding-left: 1.5rem; margin: 0.5rem 0; }
+    .a4-page ol { list-style-type: decimal; padding-left: 1.5rem; margin: 0.5rem 0; }
+
+    /* Excel Spreadsheet Grid */
+    .excel-grid { border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+    .excel-grid th, .excel-grid td {
+      border: 1px solid #D1D5DB;
+      height: 28px;
+      min-width: 96px;
+      padding: 0 6px;
+      box-sizing: border-box;
+    }
+    .dark .excel-grid th, .dark .excel-grid td { border-color: #3F3F46; }
+    .excel-grid th {
+      background-color: #F3F4F6;
+      color: #374151;
+      font-weight: 600;
+      text-align: center;
+      user-select: none;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .dark .excel-grid th { background-color: #27272A; color: #D4D4D8; }
+    .excel-row-header {
+      width: 42px !important;
+      min-width: 42px !important;
+      background-color: #F3F4F6;
+      color: #374151;
+      text-align: center;
+      font-weight: 600;
+      position: sticky;
+      left: 0;
+      z-index: 5;
+      user-select: none;
+    }
+    .dark .excel-row-header { background-color: #27272A; color: #D4D4D8; }
+    .excel-cell {
+      outline: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: cell;
+    }
+    .excel-cell.selected {
+      outline: 2px solid #107C41;
+      outline-offset: -2px;
+      background-color: rgba(16, 124, 65, 0.06);
+      z-index: 2;
+      position: relative;
+    }
+
+    /* PowerPoint 16:9 Stage */
+    .slide-canvas {
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+
+    /* Print Styling for Word PDF Export */
+    @media print {
+      body * { visibility: hidden; }
+      #word-editor, #word-editor * { visibility: visible; }
+      #word-editor {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        min-height: auto;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 15mm !important;
+        transform: none !important;
+      }
+    }
+
+    /* Copilot Slide-in Animation */
+    @keyframes slideInRight {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .animate-slide-in { animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Toast Notification */
+    @keyframes fadeInUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .toast-anim { animation: fadeInUp 0.25s ease forwards; }
+
+    /* Mobile bottom safe area */
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  </style>
+</head>
+<body class="bg-fluent-bg dark:bg-fluent-darkBg text-gray-900 dark:text-gray-100 h-screen flex flex-col select-none md:select-auto">
+
+  <!-- ==================== TOP TITLE BAR / QUICK ACCESS TOOLBAR ==================== -->
+  <header id="app-header" class="h-12 flex items-center justify-between px-3 text-white shadow-sm z-40 transition-colors duration-200 bg-word shrink-0">
+    <!-- Left: App Logo & Title -->
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button onclick="switchApp('home')" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center transition shrink-0" title="ទំព័រដើម">
+        <i id="header-app-icon" class="fa-solid fa-file-word text-base"></i>
+      </button>
+      <div class="flex flex-col min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-sm tracking-tight truncate">ខ្មែរ Office 2026</span>
+          <span id="active-app-badge" class="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded bg-white/20 font-medium">ទំព័រដើម</span>
+        </div>
+        <input id="doc-title-input" type="text" value="ឯកសារគ្មានចំណងជើង"
+          class="hidden text-[11px] bg-transparent border-b border-transparent hover:border-white/50 focus:border-white focus:outline-none text-white/95 w-40 sm:w-56 truncate"
+          title="កែប្រែឈ្មោះឯកសារ" />
+      </div>
+    </div>
+
+    <!-- Center: Search (Desktop only) -->
+    <div class="hidden lg:flex items-center bg-white/15 hover:bg-white/20 focus-within:bg-white focus-within:text-gray-800 rounded-md px-3 py-1 w-80 transition">
+      <i class="fa-solid fa-magnifying-glass text-xs opacity-80 mr-2"></i>
+      <input id="global-search-input" type="text" placeholder="ស្វែងរកឯកសារ ឬមុខងារ..."
+        oninput="handleGlobalSearch(this.value)"
+        class="bg-transparent text-xs w-full focus:outline-none placeholder-white/75 focus:placeholder-gray-400" />
+    </div>
+
+    <!-- Right: Quick Actions (Save, Install PWA, Theme, Copilot, Profile) -->
+    <div class="flex items-center gap-1.5">
+      <button onclick="saveCurrentDocument()" id="btn-cloud-save" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-white/15 hover:bg-white/25 text-xs font-medium transition" title="រក្សាទុកលើ Cloud">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        <span>រក្សាទុក</span>
+      </button>
+
+      <button onclick="openPwaModal()" id="btn-install-pwa" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-amber-400 hover:bg-amber-300 text-gray-900 text-xs font-bold shadow-sm transition" title="ដំឡើងលើទូរសព្ទ">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <span class="hidden sm:inline">ដំឡើងលើទូរសព្ទ</span>
+      </button>
+
+      <button onclick="toggleTheme()" class="w-8 h-8 rounded-md hover:bg-white/20 flex items-center justify-center transition" title="ប្តូរពន្លឺ ងងឹត/ភ្លឺ">
+        <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+      </button>
+
+      <button onclick="toggleCopilot()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-400 hover:to-purple-400 text-white text-xs font-semibold shadow-sm transition" title="ជំនួយការ AI">
+        <i class="fa-solid fa-sparkles"></i>
+        <span class="hidden md:inline">AI Copilot</span>
+      </button>
+
+      <button onclick="openAccountModal()" id="btn-account" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-xs font-bold border border-white/30 transition" title="គណនី">
+        <i class="fa-solid fa-user"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE AREA ==================== -->
+  <div class="flex flex-1 overflow-hidden relative">
+
+    <!-- LEFT APP SWITCHER RAIL (Desktop & Tablet) -->
+    <aside class="hidden md:flex flex-col items-center w-16 bg-white dark:bg-fluent-darkSurface border-r border-fluent-border dark:border-fluent-darkBorder py-3 gap-2 shrink-0 z-30">
+      <button onclick="switchApp('home')" data-nav="home" class="nav-rail-btn w-12 h-12 rounded-xl flex flex-col items-center justify-center gap-0.5 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 transition">
+        <i class="fa-solid fa-house text-lg"></i>
+        <span class="text-[9px] font-medium">ដើម</span>
+      </button>
+      <button onclick="switchApp('word')" data-nav="word" class="nav-rail-btn w-12 h-12 rounded-xl flex flex-col items-center justify-center gap-0.5 text-word hover:bg-word-light dark:hover:bg-blue-900/30 transition">
+        <i class="fa-solid fa-file-word text-lg"></i>
+        <span class="text-[9px] font-semibold">Word</span>
+      </button>
+      <button onclick="switchApp('excel')" data-nav="excel" class="nav-rail-btn w-12 h-12 rounded-xl flex flex-col items-center justify-center gap-0.5 text-excel hover:bg-excel-light dark:hover:bg-emerald-900/30 transition">
+        <i class="fa-solid fa-file-excel text-lg"></i>
+        <span class="text-[9px] font-semibold">Excel</span>
+      </button>
+      <button onclick="switchApp('ppt')" data-nav="ppt" class="nav-rail-btn w-12 h-12 rounded-xl flex flex-col items-center justify-center gap-0.5 text-ppt hover:bg-ppt-light dark:hover:bg-orange-900/30 transition">
+        <i class="fa-solid fa-file-powerpoint text-lg"></i>
+        <span class="text-[9px] font-semibold">Slides</span>
+      </button>
+      <div class="w-8 h-px bg-gray-200 dark:bg-gray-700 my-1"></div>
+      <button onclick="toggleCopilot()" class="w-12 h-12 rounded-xl flex flex-col items-center justify-center gap-0.5 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition">
+        <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+        <span class="text-[9px] font-semibold">AI</span>
+      </button>
+      <div class="mt-auto">
+        <button onclick="openPwaModal()" class="w-11 h-11 rounded-xl flex items-center justify-center text-gray-500 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/20 transition" title="ដំឡើងកម្មវិធី">
+          <i class="fa-solid fa-download text-base"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTENT VIEWS CONTAINER -->
+    <main class="flex-1 flex flex-col overflow-hidden relative pb-14 md:pb-0">
+
+      <!-- ==================== VIEW 1: HOME DASHBOARD (ទំព័រដើម) ==================== -->
+      <section id="view-home" class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
+        <!-- Welcome Banner -->
+        <div class="rounded-2xl bg-gradient-to-r from-[#185ABD] via-[#2B579A] to-[#4F46E5] text-white p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold mb-1">សូមស្វាគមន៍មកកាន់ ខ្មែរ Office 2026 👋</h1>
+            <p class="text-xs sm:text-sm text-white/85">វាយអត្ថបទ ធ្វើតារាងគណនា បង្កើតបទបង្ហាញ និងប្រើប្រាស់ជំនួយការ AI ជាភាសាខ្មែរបានយ៉ាងរលូន</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="triggerFileImport()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-gray-900 font-bold text-xs shadow transition flex items-center gap-2">
+              <i class="fa-solid fa-folder-open"></i> បើកឯកសារ (Office/WPS/Canva)
+            </button>
+            <button onclick="createNewDoc('word')" class="px-4 py-2 rounded-xl bg-white text-word font-semibold text-xs shadow hover:bg-blue-50 transition flex items-center gap-2">
+              <i class="fa-solid fa-plus"></i> ឯកសារថ្មី
+            </button>
+            <button onclick="createNewDoc('excel')" class="px-4 py-2 rounded-xl bg-emerald-500 text-white font-semibold text-xs shadow hover:bg-emerald-400 transition flex items-center gap-2">
+              <i class="fa-solid fa-table"></i> តារាងថ្មី
+            </button>
+            <button onclick="createNewDoc('ppt')" class="px-4 py-2 rounded-xl bg-orange-500 text-white font-semibold text-xs shadow hover:bg-orange-400 transition flex items-center gap-2">
+              <i class="fa-solid fa-display"></i> ស្លាយថ្មី
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Search -->
+        <div class="lg:hidden relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+          <input type="text" placeholder="ស្វែងរកឯកសារថ្មីៗ..." oninput="handleGlobalSearch(this.value)"
+            class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white dark:bg-fluent-darkSurface border border-fluent-border dark:border-fluent-darkBorder text-sm focus:outline-none focus:ring-2 focus:ring-word" />
+        </div>
+
+        <!-- Quick Khmer Templates -->
+        <div>
+          <h2 class="text-sm font-bold text-gray-700 dark:text-gray-200 mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-word"></i> បង្កើតពីគំរូខ្មែរ (Templates)
+          </h2>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <button onclick="loadTemplate('official_letter')" class="group text-left bg-white dark:bg-fluent-darkSurface p-4 rounded-xl border border-fluent-border dark:border-fluent-darkBorder hover:border-word hover:shadow-md transition">
+              <div class="w-10 h-10 rounded-lg bg-word-light dark:bg-blue-900/30 text-word flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                <i class="fa-solid fa-scroll text-lg"></i>
+              </div>
+              <h3 class="font-bold text-sm mb-0.5">លិខិតរដ្ឋបាល</h3>
+              <p class="text-[11px] text-gray-500 dark:text-gray-400">ព្រះរាជាណាចក្រកម្ពុជា លិខិតស្នើសុំ</p>
+            </button>
+
+            <button onclick="loadTemplate('report')" class="group text-left bg-white dark:bg-fluent-darkSurface p-4 rounded-xl border border-fluent-border dark:border-fluent-darkBorder hover:border-word hover:shadow-md transition">
+              <div class="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                <i class="fa-solid fa-file-lines text-lg"></i>
+              </div>
+              <h3 class="font-bold text-sm mb-0.5">របាយការណ៍</h3>
+              <p class="text-[11px] text-gray-500 dark:text-gray-400">របាយការណ៍សង្ខេបការងារប្រចាំខែ</p>
+            </button>
+
+            <button onclick="loadTemplate('budget')" class="group text-left bg-white dark:bg-fluent-darkSurface p-4 rounded-xl border border-fluent-border dark:border-fluent-darkBorder hover:border-excel hover:shadow-md transition">
+              <div class="w-10 h-10 rounded-lg bg-excel-light dark:bg-emerald-900/30 text-excel flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                <i class="fa-solid fa-calculator text-lg"></i>
+              </div>
+              <h3 class="font-bold text-sm mb-0.5">តារាងចំណូលចំណាយ</h3>
+              <p class="text-[11px] text-gray-500 dark:text-gray-400">គ្រប់គ្រងថវិកា និងរូបមន្ត SUM</p>
+            </button>
+
+            <button onclick="loadTemplate('project_deck')" class="group text-left bg-white dark:bg-fluent-darkSurface p-4 rounded-xl border border-fluent-border dark:border-fluent-darkBorder hover:border-ppt hover:shadow-md transition">
+              <div class="w-10 h-10 rounded-lg bg-ppt-light dark:bg-orange-900/30 text-ppt flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                <i class="fa-solid fa-person-chalkboard text-lg"></i>
+              </div>
+              <h3 class="font-bold text-sm mb-0.5">បទបង្ហាញគម្រោង</h3>
+              <p class="text-[11px] text-gray-500 dark:text-gray-400">ស្លាយបទបង្ហាញគម្រោងអាជីវកម្ម</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Recent Files -->
+        <div class="bg-white dark:bg-fluent-darkSurface rounded-2xl border border-fluent-border dark:border-fluent-darkBorder overflow-hidden shadow-sm">
+          <div class="px-5 py-3.5 border-b border-fluent-border dark:border-fluent-darkBorder flex items-center justify-between">
+            <h2 class="text-sm font-bold flex items-center gap-2">
+              <i class="fa-solid fa-clock-rotate-left text-gray-500"></i> ឯកសារថ្មីៗរបស់អ្នក
+            </h2>
+            <span id="cloud-status-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> រក្សាទុកក្នុងឧបករណ៍
+            </span>
+          </div>
+          <div id="recent-files-list" class="divide-y divide-gray-100 dark:divide-gray-800">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: WORD PROCESSOR ==================== -->
+      <section id="view-word" class="hidden flex-1 flex-col overflow-hidden bg-fluent-bg dark:bg-fluent-darkBg">
+        <!-- Word Ribbon Tabs -->
+        <div class="bg-white dark:bg-fluent-darkSurface border-b border-fluent-border dark:border-fluent-darkBorder px-3 pt-1.5 flex items-center gap-4 text-xs shrink-0 overflow-x-auto">
+          <button onclick="setWordTab('home')" data-wtab="home" class="wtab-btn pb-1.5 border-b-2 border-word text-word font-semibold whitespace-nowrap">ទំព័រដើម</button>
+          <button onclick="setWordTab('insert')" data-wtab="insert" class="wtab-btn pb-1.5 border-b-2 border-transparent whitespace-nowrap">បញ្ចូល (Insert)</button>
+          <button onclick="setWordTab('layout')" data-wtab="layout" class="wtab-btn pb-1.5 border-b-2 border-transparent whitespace-nowrap">ទម្រង់ទំព័រ (Layout)</button>
+          <div class="ml-auto pb-1.5 flex items-center gap-2 shrink-0">
+            <button onclick="openSignatureModal()" class="ribbon-btn text-blue-700 dark:text-blue-400 font-semibold"><i class="fa-solid fa-signature"></i> ហត្ថលេខា</button>
+            <button onclick="exportWordDoc()" class="ribbon-btn text-word font-semibold"><i class="fa-solid fa-file-export"></i> .DOC</button>
+            <button onclick="window.print()" class="ribbon-btn"><i class="fa-solid fa-print"></i> PDF</button>
+          </div>
+        </div>
+
+        <!-- Word Ribbon Toolbar -->
+        <div class="bg-white dark:bg-fluent-darkSurface border-b border-fluent-border dark:border-fluent-darkBorder px-3 py-1.5 flex items-center gap-1 overflow-x-auto shrink-0">
+          <!-- Tab: Home -->
+          <div id="wtab-home" class="wtab-panel flex items-center gap-1">
+            <select onchange="wordExec('fontName', this.value)" class="text-xs border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-transparent">
+              <option value="Kantumruy Pro">Kantumruy Pro</option>
+              <option value="Noto Sans Khmer">Noto Sans Khmer</option>
+              <option value="Battambang">Battambang</option>
+              <option value="Hanuman">Hanuman</option>
+              <option value="Moul">Moul (មូល)</option>
+            </select>
+            <select onchange="insertWordHeading(this.value)" class="text-xs border border-gray-300 dark:border-gray-600 rounded px-2 py-1 bg-transparent">
+              <option value="P">ធម្មតា</option>
+              <option value="H1">ចំណងជើង H1</option>
+              <option value="H2">ចំណងជើង H2</option>
+            </select>
+            <button onclick="wordExec('bold')" class="ribbon-btn font-bold" title="ដិត">B</button>
+            <button onclick="wordExec('italic')" class="ribbon-btn italic" title="ទ្រេត">I</button>
+            <button onclick="wordExec('underline')" class="ribbon-btn underline" title="គូសបន្ទាត់ក្រោម">U</button>
+            <button onclick="wordExec('justifyLeft')" class="ribbon-btn"><i class="fa-solid fa-align-left"></i></button>
+            <button onclick="wordExec('justifyCenter')" class="ribbon-btn"><i class="fa-solid fa-align-center"></i></button>
+            <button onclick="wordExec('justifyRight')" class="ribbon-btn"><i class="fa-solid fa-align-right"></i></button>
+            <button onclick="wordExec('insertUnorderedList')" class="ribbon-btn"><i class="fa-solid fa-list-ul"></i></button>
+            <button onclick="wordExec('insertOrderedList')" class="ribbon-btn"><i class="fa-solid fa-list-ol"></i></button>
+            <button onclick="wordExec('undo')" class="ribbon-btn"><i class="fa-solid fa-rotate-left"></i></button>
+            <button onclick="wordExec('redo')" class="ribbon-btn"><i class="fa-solid fa-rotate-right"></i></button>
+          </div>
+          <!-- Tab: Insert -->
+          <div id="wtab-insert" class="wtab-panel hidden flex items-center gap-1">
+            <button onclick="insertWordTable()" class="ribbon-btn"><i class="fa-solid fa-table"></i> តារាង</button>
+            <button onclick="insertWordImage()" class="ribbon-btn"><i class="fa-solid fa-image"></i> រូបភាព</button>
+            <button onclick="insertWordLink()" class="ribbon-btn"><i class="fa-solid fa-link"></i> តំណភ្ជាប់</button>
+            <button onclick="openSignatureModal()" class="ribbon-btn text-blue-700"><i class="fa-solid fa-signature"></i> ហត្ថលេខាឌីជីថល</button>
+          </div>
+          <!-- Tab: Layout -->
+          <div id="wtab-layout" class="wtab-panel hidden flex items-center gap-1">
+            <button onclick="setWordMargins('22mm 20mm')" class="ribbon-btn">គែមធម្មតា</button>
+            <button onclick="setWordMargins('12mm 12mm')" class="ribbon-btn">គែមតូច</button>
+            <button onclick="setWordLineHeight('1.5')" class="ribbon-btn">គម្លាត 1.5</button>
+            <button onclick="setWordLineHeight('2.0')" class="ribbon-btn">គម្លាត 2.0</button>
+            <button onclick="setWordPageColor('#FFFFFF')" class="ribbon-btn">ផ្ទៃស</button>
+            <button onclick="setWordPageColor('#FFFBEB')" class="ribbon-btn">ផ្ទៃលឿងស្រាល</button>
+          </div>
+        </div>
+
+        <!-- Word A4 Canvas Container -->
+        <div class="flex-1 overflow-auto p-3 sm:p-6">
+          <div id="word-editor" contenteditable="true" oninput="updateWordStats()" class="a4-page">
+            <p style="text-align: center; font-family: 'Moul', serif; font-size: 16px;">ព្រះរាជាណាចក្រកម្ពុជា</p>
+            <p style="text-align: center; font-family: 'Moul', serif; font-size: 14px; margin-bottom: 18px;">ជាតិ សាសនា ព្រះមហាក្សត្រ</p>
+            <h2 style="text-align: center; color: #185ABD;">សូមស្វាគមន៍មកកាន់ ខ្មែរ Office 2026</h2>
+            <p>ចាប់ផ្តើមវាយអត្ថបទខ្មែររបស់អ្នកនៅទីនេះ ឬចុចប៊ូតុង <b>«បើកឯកសារ»</b> នៅទំព័រដើម។</p>
+          </div>
+        </div>
+
+        <!-- Word Status Bar -->
+        <div class="bg-white dark:bg-fluent-darkSurface border-t border-fluent-border dark:border-fluent-darkBorder px-4 py-1 flex items-center justify-between text-[11px] text-gray-500 shrink-0">
+          <button id="word-count-display" onclick="showWordStats()" class="hover:text-word">ពាក្យ៖ 0 | តួអក្សរ៖ 0</button>
+          <div class="hidden sm:flex items-center gap-2">
+            <input type="range" min="60" max="140" value="100" oninput="setWordZoom(this.value)" class="w-24 accent-word" />
+            <span id="word-zoom-label">100%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: EXCEL SPREADSHEET ==================== -->
+      <section id="view-excel" class="hidden flex-1 flex-col overflow-hidden bg-fluent-bg dark:bg-fluent-darkBg">
+        <!-- Excel Ribbon -->
+        <div class="bg-white dark:bg-fluent-darkSurface border-b border-fluent-border dark:border-fluent-darkBorder px-3 py-1.5 flex items-center gap-1 overflow-x-auto shrink-0">
+          <button onclick="excelFormat('bold')" class="ribbon-btn font-bold">B</button>
+          <button onclick="excelFormat('italic')" class="ribbon-btn italic">I</button>
+          <button onclick="excelAlign('left')" class="ribbon-btn"><i class="fa-solid fa-align-left"></i></button>
+          <button onclick="excelAlign('center')" class="ribbon-btn"><i class="fa-solid fa-align-center"></i></button>
+          <button onclick="excelAlign('right')" class="ribbon-btn"><i class="fa-solid fa-align-right"></i></button>
+          <div class="w-px h-5 bg-gray-300 dark:bg-gray-600 mx-1"></div>
+          <button onclick="excelCurrency('៛')" class="ribbon-btn font-semibold">៛ រៀល</button>
+          <button onclick="excelCurrency('$')" class="ribbon-btn font-semibold">$ ដុល្លារ</button>
+          <button onclick="insertAutoSum()" class="ribbon-btn text-excel font-semibold"><i class="fa-solid fa-sigma"></i> AutoSum</button>
+          <button onclick="addExcelRow()" class="ribbon-btn"><i class="fa-solid fa-plus"></i> ថែមជួរ</button>
+          <button onclick="exportExcelCSV()" class="ribbon-btn ml-auto text-excel font-semibold"><i class="fa-solid fa-file-csv"></i> CSV/Excel</button>
+        </div>
+
+        <!-- Formula Bar -->
+        <div class="bg-white dark:bg-fluent-darkSurface border-b border-fluent-border dark:border-fluent-darkBorder px-3 py-1.5 flex items-center gap-2 shrink-0">
+          <span id="excel-active-ref" class="w-12 text-center text-xs font-bold py-1 rounded bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600">A1</span>
+          <span class="text-xs font-serif italic text-gray-500">fx</span>
+          <input id="excel-formula-input" type="text" placeholder="វាយទិន្នន័យ ឬរូបមន្ត (=SUM(B2:B4))"
+            onkeydown="if(event.key==='Enter'){applyFormulaInput();}"
+            class="flex-1 text-xs px-2.5 py-1 rounded border border-gray-300 dark:border-gray-600 bg-transparent focus:outline-none focus:ring-1 focus:ring-excel" />
+          <button onclick="applyFormulaInput()" class="px-2.5 py-1 rounded bg-excel text-white text-xs font-semibold">✓</button>
+        </div>
+
+        <!-- Spreadsheet Grid -->
+        <div class="flex-1 overflow-auto bg-white dark:bg-fluent-darkSurface">
+          <table id="excel-table" class="excel-grid"></table>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: POWERPOINT PRESENTATIONS ==================== -->
+      <section id="view-ppt" class="hidden flex-1 flex-col overflow-hidden bg-fluent-bg dark:bg-fluent-darkBg">
+        <!-- PPT Ribbon -->
+        <div class="bg-white dark:bg-fluent-darkSurface border-b border-fluent-border dark:border-fluent-darkBorder px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto shrink-0">
+          <button onclick="addSlide()" class="ribbon-btn text-ppt font-semibold"><i class="fa-solid fa-plus"></i> ស្លាយថ្មី</button>
+          <button onclick="duplicateSlide()" class="ribbon-btn"><i class="fa-solid fa-copy"></i> ចម្លង</button>
+          <button onclick="deleteSlide()" class="ribbon-btn text-red-600"><i class="fa-solid fa-trash"></i> លុប</button>
+          <div class="w-px h-5 bg-gray-300 dark:bg-gray-600 mx-1"></div>
+          <span class="text-[11px] text-gray-500">ផ្ទៃ៖</span>
+          <button onclick="setSlideTheme('light')" class="w-5 h-5 rounded-full bg-white border border-gray-400" title="ស"></button>
+          <button onclick="setSlideTheme('blue')" class="w-5 h-5 rounded-full bg-blue-700" title="ខៀវ"></button>
+          <button onclick="setSlideTheme('orange')" class="w-5 h-5 rounded-full bg-orange-600" title="ទឹកក្រូច"></button>
+          <button onclick="setSlideTheme('emerald')" class="w-5 h-5 rounded-full bg-emerald-600" title="បៃតង"></button>
+          <button onclick="startSlideshow()" class="ribbon-btn ml-auto bg-ppt text-white hover:bg-ppt-dark font-semibold px-3">
+            <i class="fa-solid fa-play"></i> បង្ហាញស្លាយ
+          </button>
+        </div>
+
+        <!-- PPT Workspace -->
+        <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+          <!-- Thumbnails Rail -->
+          <div id="ppt-thumbnails" class="flex md:flex-col gap-2 p-3 bg-gray-100 dark:bg-[#1E1E1E] border-b md:border-b-0 md:border-r border-fluent-border dark:border-fluent-darkBorder overflow-x-auto md:overflow-y-auto md:w-48 shrink-0"></div>
+          <!-- Active Slide Stage -->
+          <div class="flex-1 flex items-center justify-center p-4 sm:p-8 overflow-auto">
+            <div id="ppt-canvas" class="slide-canvas w-full max-w-4xl flex flex-col justify-center p-8 sm:p-14 transition-all bg-gradient-to-br from-[#0F2C59] via-[#185ABD] to-[#3B82F6] text-white">
+              <h1 id="slide-title-el" contenteditable="true" oninput="saveSlideEdits()" class="text-2xl sm:text-4xl font-bold outline-none mb-4">សូមស្វាគមន៍</h1>
+              <p id="slide-subtitle-el" contenteditable="true" oninput="saveSlideEdits()" class="text-sm sm:text-xl opacity-90 outline-none whitespace-pre-line leading-relaxed">ចុចទីនេះដើម្បីកែប្រែខ្លឹមសារ</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: EXACT FIDELITY VIEWER (PDF / Canva / Images) ==================== -->
+      <section id="view-viewer" class="hidden flex-1 flex-col overflow-hidden bg-gray-900">
+        <div class="bg-white dark:bg-fluent-darkSurface border-b border-fluent-border dark:border-fluent-darkBorder px-4 py-2 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <i class="fa-solid fa-file-pdf text-red-600 text-base"></i>
+            <span id="viewer-file-name" class="text-xs font-bold truncate">ឯកសារទម្រង់ដើម</span>
+            <span class="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold">រក្សាទ្រង់ទ្រាយដើម 100%</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="triggerFileImport()" class="ribbon-btn bg-amber-100 text-amber-800 font-semibold">
+              <i class="fa-solid fa-folder-open"></i> បើកឯកសារផ្សេង
+            </button>
+            <button onclick="switchApp('home')" class="ribbon-btn">
+              <i class="fa-solid fa-xmark"></i> បិទ
+            </button>
+          </div>
+        </div>
+        <div id="viewer-content" class="flex-1 overflow-auto flex items-center justify-center p-2 sm:p-4 bg-[#202124]">
+          <!-- Rendered PDF iframe or exact high-res Canva/image preview -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Hidden Universal File Input -->
+    <input id="universal-file-input" type="file" class="hidden"
+      accept=".docx,.doc,.xlsx,.xls,.csv,.pdf,.pptx,.txt,.html,.htm,.png,.jpg,.jpeg,.webp"
+      onchange="handleUniversalFileImport(this.files[0]); this.value='';" />
+
+    <!-- ==================== SLIDE-OVER AI COPILOT PANEL ==================== -->
+    <aside id="copilot-panel" class="hidden fixed md:relative right-0 top-12 md:top-0 bottom-0 w-full sm:w-80 lg:w-96 bg-white dark:bg-fluent-darkSurface border-l border-fluent-border dark:border-fluent-darkBorder shadow-2xl z-40 flex flex-col animate-slide-in">
+      <div class="p-3.5 border-b border-fluent-border dark:border-fluent-darkBorder flex items-center justify-between bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-sparkles"></i>
+          <div>
+            <h3 class="font-bold text-sm leading-tight">ជំនួយការ AI ខ្មែរ</h3>
+            <p class="text-[10px] text-white/80">Khmer Office Copilot 2026</p>
+          </div>
+        </div>
+        <button onclick="toggleCopilot()" class="w-7 h-7 rounded-full hover:bg-white/20 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Quick Suggestions -->
+      <div class="p-3 flex flex-wrap gap-1.5 border-b border-gray-100 dark:border-gray-800">
+        <button onclick="sendCopilotPrompt('សូមព្រាងលិខិតស្នើសុំច្បាប់ឈប់សម្រាកចំនួន ២ ថ្ងៃជាភាសាខ្មែរផ្លូវការ')" class="text-[11px] px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 transition">📝 លិខិតសុំច្បាប់</button>
+        <button onclick="sendCopilotPrompt('តើរូបមន្ត Excel សម្រាប់បូកសរុប និងរកមធ្យមភាគសរសេរដូចម្តេច?')" class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 transition">📊 រូបមន្ត Excel</button>
+        <button onclick="sendCopilotPrompt('សូមបង្កើតគ្រោងបទបង្ហាញ ៤ ស្លាយស្តីពីបច្ចេកវិទ្យា AI នៅកម្ពុជា')" class="text-[11px] px-2.5 py-1 rounded-full bg-orange-50 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 hover:bg-orange-100 transition">🎯 គ្រោងស្លាយ</button>
+      </div>
+
+      <!-- Chat History -->
+      <div id="copilot-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 text-xs leading-relaxed">
+        <div class="bg-gray-100 dark:bg-white/10 p-3 rounded-xl rounded-tl-none">
+          <p class="font-semibold text-indigo-600 dark:text-indigo-400 mb-1">សួស្តី! ខ្ញុំជាជំនួយការ AI របស់ខ្មែរ Office 2026</p>
+          <p>ខ្ញុំអាចជួយអ្នកព្រាងលិខិតរដ្ឋបាល សង្ខេបអត្ថបទ ណែនាំរូបមន្ត Excel ឬបង្កើតគ្រោងបទបង្ហាញបាន។ តើអ្នកត្រូវការជំនួយអ្វីដែរ?</p>
+        </div>
+      </div>
+
+      <!-- Input Box -->
+      <div class="p-3 border-t border-fluent-border dark:border-fluent-darkBorder bg-gray-50 dark:bg-[#1E1E1E]">
+        <div class="flex gap-2">
+          <input id="copilot-input" type="text" placeholder="សួរជំនួយការ AI ជាភាសាខ្មែរ..."
+            onkeydown="if(event.key==='Enter'){sendCopilotPrompt();}"
+            class="flex-1 text-xs px-3 py-2 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button onclick="sendCopilotPrompt()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION BAR ==================== -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 h-14 bg-white dark:bg-fluent-darkSurface border-t border-fluent-border dark:border-fluent-darkBorder flex items-center justify-around z-30 safe-bottom">
+    <button onclick="switchApp('home')" data-mnav="home" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-word">
+      <i class="fa-solid fa-house text-base"></i>
+      <span class="text-[10px] font-medium">ដើម</span>
+    </button>
+    <button onclick="switchApp('word')" data-mnav="word" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-gray-500">
+      <i class="fa-solid fa-file-word text-base"></i>
+      <span class="text-[10px] font-medium">ឯកសារ</span>
+    </button>
+    <button onclick="switchApp('excel')" data-mnav="excel" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-gray-500">
+      <i class="fa-solid fa-file-excel text-base"></i>
+      <span class="text-[10px] font-medium">បញ្ជី</span>
+    </button>
+    <button onclick="switchApp('ppt')" data-mnav="ppt" class="mnav-btn flex flex-col items-center justify-center gap-0.5 text-gray-500">
+      <i class="fa-solid fa-file-powerpoint text-base"></i>
+      <span class="text-[10px] font-medium">ស្លាយ</span>
+    </button>
+    <button onclick="toggleCopilot()" class="flex flex-col items-center justify-center gap-0.5 text-indigo-600">
+      <i class="fa-solid fa-sparkles text-base"></i>
+      <span class="text-[10px] font-semibold">AI</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL: DIGITAL BLUE-INK SIGNATURE PAD ==================== -->
+  <div id="signature-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-fluent-darkSurface rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+        <h3 class="font-bold text-sm flex items-center gap-2 text-blue-700 dark:text-blue-400">
+          <i class="fa-solid fa-signature"></i> ចុះហត្ថលេខាឌីជីថល (ទឹកប៊ិចខៀវ)
+        </h3>
+        <button onclick="closeSignatureModal()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-4">
+        <p class="text-xs text-gray-500 mb-2">គូរហត្ថលេខារបស់អ្នកនៅក្នុងប្រអប់ខាងក្រោម៖</p>
+        <div class="border-2 border-dashed border-blue-300 rounded-xl bg-blue-50/30 overflow-hidden touch-none">
+          <canvas id="signature-canvas" width="400" height="180" class="w-full h-44 cursor-crosshair block"></canvas>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-gray-50 dark:bg-white/5 flex items-center justify-between">
+        <button onclick="clearSignaturePad()" class="px-3 py-1.5 rounded-lg text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/10">
+          <i class="fa-solid fa-eraser"></i> សម្អាត
+        </button>
+        <div class="flex gap-2">
+          <button onclick="closeSignatureModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-gray-300 dark:border-gray-600">បោះបង់</button>
+          <button onclick="insertSignatureIntoWord()" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-blue-700 hover:bg-blue-800 text-white shadow">បញ្ចូលក្នុងឯកសារ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PWA INSTALL ON MOBILE ==================== -->
+  <div id="pwa-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-fluent-darkSurface rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-amber-400 to-orange-400 text-gray-900 flex items-center justify-between">
+        <h3 class="font-bold text-sm flex items-center gap-2">
+          <i class="fa-solid fa-mobile-screen-button"></i> ដំឡើង ខ្មែរ Office 2026 លើទូរសព្ទ
+        </h3>
+        <button onclick="closePwaModal()" class="w-7 h-7 rounded-full hover:bg-black/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-5 space-y-4 text-xs leading-relaxed">
+        <div class="flex gap-3 items-start">
+          <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="fa-brands fa-android text-lg"></i></div>
+          <div>
+            <p class="font-bold mb-0.5">សម្រាប់ Android (Chrome)</p>
+            <p class="text-gray-600 dark:text-gray-300">ចុចសញ្ញាចុច ៣ <b>(⋮)</b> នៅជ្រុងខាងស្តាំលើ រួចជ្រើសយក <b>"ដំឡើងកម្មវិធី" (Install App / Add to Home screen)</b>។</p>
+          </div>
+        </div>
+        <div class="flex gap-3 items-start">
+          <div class="w-8 h-8 rounded-lg bg-gray-100 text-gray-800 flex items-center justify-center shrink-0"><i class="fa-brands fa-apple text-lg"></i></div>
+          <div>
+            <p class="font-bold mb-0.5">សម្រាប់ iPhone / iPad (Safari)</p>
+            <p class="text-gray-600 dark:text-gray-300">ចុចប៊ូតុងចែករំលែក <b>(Share)</b> នៅខាងក្រោម រួចជ្រើសយក <b>"Add to Home Screen"</b>។</p>
+          </div>
+        </div>
+        <button onclick="closePwaModal()" class="w-full py-2.5 rounded-xl bg-word text-white font-bold hover:bg-word-dark transition">យល់ព្រម</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ACCOUNT / CLOUD SYNC ==================== -->
+  <div id="account-modal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-fluent-darkSurface rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
+      <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+        <h3 class="font-bold text-sm">គណនី & រក្សាទុក Cloud</h3>
+        <button onclick="closeAccountModal()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-5 text-center space-y-3">
+        <div class="w-14 h-14 rounded-full bg-word/10 text-word flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-user-shield"></i>
+        </div>
+        <div>
+          <p id="account-name" class="font-bold text-sm">អ្នកប្រើប្រាស់ទូទៅ (Offline / Cloud)</p>
+          <p id="account-uid" class="text-[10px] text-gray-500 break-all mt-1">កំពុងដំណើរការ</p>
+        </div>
+        <button onclick="closeAccountModal()" class="w-full py-2 rounded-xl bg-word text-white text-xs font-bold">បិទ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULLSCREEN SLIDESHOW OVERLAY ==================== -->
+  <div id="slideshow-overlay" class="hidden fixed inset-0 bg-black z-[100] flex flex-col items-center justify-center p-4">
+    <div id="slideshow-stage" class="slide-canvas w-full max-w-6xl flex flex-col justify-center p-10 sm:p-20">
+      <h1 id="ss-title" class="text-3xl sm:text-5xl font-bold mb-6"></h1>
+      <p id="ss-subtitle" class="text-lg sm:text-2xl opacity-90 whitespace-pre-line leading-relaxed"></p>
+    </div>
+    <div class="mt-6 flex items-center gap-4 text-white">
+      <button onclick="prevSlideShow()" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-xs"><i class="fa-solid fa-chevron-left"></i> ថយក្រោយ</button>
+      <span id="ss-counter" class="text-xs font-mono">1 / 1</span>
+      <button onclick="nextSlideShow()" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-xs">បន្ទាប់ <i class="fa-solid fa-chevron-right"></i></button>
+      <button onclick="exitSlideshow()" class="px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-xs font-bold ml-4"><i class="fa-solid fa-xmark"></i> ចាកចេញ</button>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-16 md:bottom-5 left-1/2 -translate-x-1/2 z-[110] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. GLOBAL STATE & CONFIGURATION
+    // =========================================================================
+    let currentApp = 'home';
+    let currentDocId = null;
+    let isDark = false;
+    let deferredPrompt = null;
+
+    // Sample in-memory recent files list (synced with local session)
+    let documents = [
+      {
+        id: 'doc-1',
+        type: 'word',
+        title: 'លិខិតស្នើសុំច្បាប់ឈប់សម្រាក',
+        updatedAt: 'ថ្ងៃនេះ • 09:30',
+        content: `<p style="text-align: center; font-family: 'Moul', serif; font-size: 16px;">ព្រះរាជាណាចក្រកម្ពុជា</p><p style="text-align: center; font-family: 'Moul', serif; font-size: 14px; margin-bottom: 18px;">ជាតិ សាសនា ព្រះមហាក្សត្រ</p><h2 style="text-align: center; color: #185ABD;">ពាក្យស្នើសុំច្បាប់ឈប់សម្រាក</h2><p>ខ្ញុំបាទ/នាងខ្ញុំ ឈ្មោះ <b>សុខ វិបុល</b> សូមគោរពជូនលោកប្រធានមេត្តាជ្រាបថា៖ ខ្ញុំសូមអនុញ្ញាតឈប់សម្រាកចំនួន <b>០២ ថ្ងៃ</b> ដោយមានធុរៈផ្ទាល់ខ្លួន។</p><p style="margin-top: 30px; text-align: right;">រាជធានីភ្នំពេញ, ថ្ងៃទី២៤ ខែធ្នូ ឆ្នាំ២០២៦<br/><b>ហត្ថលេខា</b></p>`
+      },
+      {
+        id: 'doc-2',
+        type: 'excel',
+        title: 'តារាងចំណូលចំណាយប្រចាំខែ',
+        updatedAt: 'ម្សិលមិញ • 16:45',
+        data: {
+          'A1': 'បរិយាយ', 'B1': 'ចំនួនទឹកប្រាក់ (៛)', 'C1': 'ប្រភេទ',
+          'A2': 'ប្រាក់ខែគោល', 'B2': '2400000', 'C2': 'ចំណូល',
+          'A3': 'ថ្លៃជួលផ្ទះ', 'B3': '-600000', 'C3': 'ចំណាយ',
+          'A4': 'អាហារ និងធ្វើដំណើរ', 'B4': '-450000', 'C4': 'ចំណាយ',
+          'A5': 'សរុបសល់', 'B5': '=SUM(B2:B4)', 'C5': 'សមតុល្យ'
+        }
+      },
+      {
+        id: 'doc-3',
+        type: 'ppt',
+        title: 'បទបង្ហាញគម្រោង ខ្មែរ Office 2026',
+        updatedAt: '២ថ្ងៃមុន',
+        slides: [
+          { title: 'ខ្មែរ Office 2026', subtitle: 'កម្មវិធីការិយាល័យទំនើបសម្រាប់កុំព្យូទ័រ និងទូរសព្ទដៃ\nគាំទ្រភាសាខ្មែរ ១០០%', theme: 'blue' },
+          { title: 'មុខងារសំខាន់ៗ', subtitle: '• Word: វាយអត្ថបទ & ចុះហត្ថលេខាឌីជីថល\n• Excel: គណនារូបមន្តស្វ័យប្រវត្តិ\n• Slides: បង្ហាញបទបង្ហាញ 16:9\n• AI Copilot: ជំនួយការឆ្លាតវៃ', theme: 'light' }
+        ]
+      }
+    ];
+
+    // Excel State
+    const COLS = 12; // A - L
+    let ROWS = 30;
+    let excelData = {};
+    let excelStyles = {};
+    let selectedCell = 'A1';
+
+    // PowerPoint State
+    let slides = [
+      { title: 'សូមស្វាគមន៍មកកាន់ បទបង្ហាញ', subtitle: 'ចុចទីនេះដើម្បីកែប្រែខ្លឹមសារស្លាយ ឬប្រើ AI Copilot', theme: 'blue' },
+      { title: 'ចំណុចសំខាន់ទី ២', subtitle: '• បន្ថែមគំនិតរបស់អ្នក\n• កំណត់ផ្ទៃខាងក្រោយ\n• ចុចបង្ហាញស្លាយពេញអេក្រង់', theme: 'light' }
+    ];
+    let currentSlideIdx = 0;
+
+    // Signature Pad State
+    let sigCanvas, sigCtx, isDrawingSig = false;
+
+    // =========================================================================
+    // 2. INITIALIZATION & UI HELPERS
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderRecentFiles();
+      initExcelGrid();
+      loadExcelData(documents[1].data);
+      renderSlides();
+      updateWordStats();
+      initSignaturePad();
+      setupPwaListener();
+    });
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-red-600 text-white',
+        info: 'bg-gray-900 dark:bg-white text-white dark:text-gray-900'
+      };
+      el.className = `toast-anim px-4 py-2 rounded-full text-xs font-medium shadow-lg flex items-center gap-2 ${colors[type] || colors.info}`;
+      el.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-info'}"></i><span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function toggleTheme() {
+      isDark = !isDark;
+      document.documentElement.classList.toggle('dark', isDark);
+      const icon = document.getElementById('theme-icon');
+      icon.className = isDark ? 'fa-solid fa-sun text-amber-300 text-sm' : 'fa-solid fa-moon text-sm';
+    }
+
+    function switchApp(app) {
+      currentApp = app;
+      const views = ['home', 'word', 'excel', 'ppt', 'viewer'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) {
+          el.classList.toggle('hidden', v !== app);
+          if (v === app && v !== 'home') el.classList.add('flex');
+        }
+      });
+
+      // Update Header Theme & Icon
+      const header = document.getElementById('app-header');
+      const icon = document.getElementById('header-app-icon');
+      const badge = document.getElementById('active-app-badge');
+      const titleInput = document.getElementById('doc-title-input');
+      const saveBtn = document.getElementById('btn-cloud-save');
+
+      header.classList.remove('bg-word', 'bg-excel', 'bg-ppt', 'bg-indigo-700');
+      if (app === 'home') {
+        header.classList.add('bg-word');
+        icon.className = 'fa-solid fa-house text-base';
+        badge.textContent = 'ទំព័រដើម';
+        titleInput.classList.add('hidden');
+        saveBtn.classList.add('hidden');
+      } else if (app === 'word') {
+        header.classList.add('bg-word');
+        icon.className = 'fa-solid fa-file-word text-base';
+        badge.textContent = 'Word ឯកសារ';
+        titleInput.classList.remove('hidden');
+        saveBtn.classList.remove('hidden');
+        saveBtn.classList.add('sm:flex');
+      } else if (app === 'excel') {
+        header.classList.add('bg-excel');
+        icon.className = 'fa-solid fa-file-excel text-base';
+        badge.textContent = 'Excel បញ្ជី';
+        titleInput.classList.remove('hidden');
+        saveBtn.classList.remove('hidden');
+        saveBtn.classList.add('sm:flex');
+      } else if (app === 'ppt') {
+        header.classList.add('bg-ppt');
+        icon.className = 'fa-solid fa-file-powerpoint text-base';
+        badge.textContent = 'Slides បទបង្ហាញ';
+        titleInput.classList.remove('hidden');
+        saveBtn.classList.remove('hidden');
+        saveBtn.classList.add('sm:flex');
+      } else if (app === 'viewer') {
+        header.classList.add('bg-indigo-700');
+        icon.className = 'fa-solid fa-file-shield text-base';
+        badge.textContent = 'ទម្រង់ដើម 100%';
+        titleInput.classList.add('hidden');
+        saveBtn.classList.add('hidden');
+      }
+
+      // Highlight mobile nav
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        const active = btn.dataset.mnav === app;
+        btn.classList.toggle('text-word', active && (app === 'home' || app === 'word'));
+        btn.classList.toggle('text-excel', active && app === 'excel');
+        btn.classList.toggle('text-ppt', active && app === 'ppt');
+        btn.classList.toggle('text-gray-500', !active);
+      });
+    }
+
+    // =========================================================================
+    // 3. HOME DASHBOARD & TEMPLATES
+    // =========================================================================
+    function renderRecentFiles(filterText = '') {
+      const list = document.getElementById('recent-files-list');
+      const filtered = documents.filter(d => d.title.toLowerCase().includes(filterText.toLowerCase()));
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="p-8 text-center text-xs text-gray-500">មិនមានឯកសារដែលត្រូវនឹងការស្វែងរកទេ</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(doc => {
+        const meta = {
+          word: { icon: 'fa-file-word', color: 'text-word bg-word-light dark:bg-blue-900/30', label: 'Word' },
+          excel: { icon: 'fa-file-excel', color: 'text-excel bg-excel-light dark:bg-emerald-900/30', label: 'Excel' },
+          ppt: { icon: 'fa-file-powerpoint', color: 'text-ppt bg-ppt-light dark:bg-orange-900/30', label: 'Slides' }
+        }[doc.type];
+        return `
+          <div onclick="openDocument('${doc.id}')" class="px-5 py-3 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-lg ${meta.color} flex items-center justify-center shrink-0">
+                <i class="fa-solid ${meta.icon} text-base"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-semibold truncate">${doc.title}</p>
+                <p class="text-[11px] text-gray-500">${meta.label} • ${doc.updatedAt}</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs text-gray-400"></i>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleGlobalSearch(q) {
+      if (currentApp !== 'home') switchApp('home');
+      renderRecentFiles(q);
+    }
+
+    function createNewDoc(type) {
+      currentDocId = 'doc-' + Date.now();
+      const titleInput = document.getElementById('doc-title-input');
+      if (type === 'word') {
+        titleInput.value = 'ឯកសារថ្មី';
+        document.getElementById('word-editor').innerHTML = `<p>ចាប់ផ្តើមសរសេរអត្ថបទនៅទីនេះ...</p>`;
+        updateWordStats();
+      } else if (type === 'excel') {
+        titleInput.value = 'សៀវភៅបញ្ជីថ្មី';
+        excelData = {};
+        renderExcelGrid();
+      } else if (type === 'ppt') {
+        titleInput.value = 'បទបង្ហាញថ្មី';
+        slides = [{ title: 'ចំណងជើងថ្មី', subtitle: 'សេចក្តីអធិប្បាយ', theme: 'blue' }];
+        currentSlideIdx = 0;
+        renderSlides();
+      }
+      switchApp(type);
+      showToast('បានបង្កើតឯកសារថ្មី', 'success');
+    }
+
+    function openDocument(id) {
+      const doc = documents.find(d => d.id === id);
+      if (!doc) return;
+      currentDocId = doc.id;
+      document.getElementById('doc-title-input').value = doc.title;
+      if (doc.type === 'word') {
+        document.getElementById('word-editor').innerHTML = doc.content || '';
+        updateWordStats();
+      } else if (doc.type === 'excel') {
+        loadExcelData(doc.data || {});
+      } else if (doc.type === 'ppt') {
+        slides = JSON.parse(JSON.stringify(doc.slides || []));
+        currentSlideIdx = 0;
+        renderSlides();
+      }
+      switchApp(doc.type);
+    }
+
+    function saveCurrentDocument() {
+      const title = document.getElementById('doc-title-input').value.trim() || 'ឯកសារគ្មានចំណងជើង';
+      let existing = documents.find(d => d.id === currentDocId);
+      const now = 'អម្បាញ់មិញ';
+      if (!existing) {
+        existing = { id: currentDocId || 'doc-' + Date.now(), type: currentApp, title, updatedAt: now };
+        documents.unshift(existing);
+      } else {
+        existing.title = title;
+        existing.updatedAt = now;
+      }
+      if (currentApp === 'word') existing.content = document.getElementById('word-editor').innerHTML;
+      if (currentApp === 'excel') existing.data = { ...excelData };
+      if (currentApp === 'ppt') existing.slides = JSON.parse(JSON.stringify(slides));
+      renderRecentFiles();
+      showToast('បានរក្សាទុកឯកសារជោគជ័យ!', 'success');
+    }
+
+    function loadTemplate(name) {
+      if (name === 'official_letter') {
+        openDocument('doc-1');
+      } else if (name === 'report') {
+        currentDocId = 'tpl-report-' + Date.now();
+        document.getElementById('doc-title-input').value = 'របាយការណ៍ប្រចាំខែ';
+        document.getElementById('word-editor').innerHTML = `
+          <h1 style="text-align:center;color:#185ABD;">របាយការណ៍សង្ខេបការងារប្រចាំខែ</h1>
+          <h2>១. លទ្ធផលសម្រេចបាន</h2>
+          <ul><li>បញ្ចប់គម្រោងដំណាក់កាលទី១</li><li>រៀបចំកិច្ចប្រជុំបូកសរុប</li></ul>
+          <h2>២. ផែនការបន្ទាប់</h2>
+          <p>បន្តពង្រឹងគុណភាពសេវាកម្ម និងការអភិវឌ្ឍប្រព័ន្ធឌីជីថល។</p>`;
+        switchApp('word');
+        updateWordStats();
+      } else if (name === 'budget') {
+        openDocument('doc-2');
+      } else if (name === 'project_deck') {
+        openDocument('doc-3');
+      }
+    }
+
+    // =========================================================================
+    // 4. WORD PROCESSOR LOGIC
+    // =========================================================================
+    function setWordTab(tab) {
+      document.querySelectorAll('.wtab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`wtab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.wtab-btn').forEach(btn => {
+        const active = btn.dataset.wtab === tab;
+        btn.classList.toggle('border-word', active);
+        btn.classList.toggle('text-word', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('border-transparent', !active);
+      });
+    }
+
+    function wordExec(cmd, val = null) {
+      document.getElementById('word-editor').focus();
+      document.execCommand(cmd, false, val);
+      updateWordStats();
+    }
+
+    function insertWordHeading(tag) {
+      wordExec('formatBlock', tag);
+    }
+
+    function insertWordTable() {
+      const html = `<table><tr><th>ល.រ</th><th>បរិយាយ</th><th>កំណត់សម្គាល់</th></tr><tr><td>1</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>2</td><td>&nbsp;</td><td>&nbsp;</td></tr></table><p><br/></p>`;
+      wordExec('insertHTML', html);
+    }
+
+    function insertWordImage() {
+      const url = prompt('បញ្ចូលតំណរូបភាព (Image URL):', 'https://placehold.co/400x220/185ABD/FFFFFF?text=Khmer+Office+2026');
+      if (url) wordExec('insertImage', url);
+    }
+
+    function insertWordLink() {
+      const url = prompt('បញ្ចូលតំណភ្ជាប់ (URL):', 'https://google.com');
+      if (url) wordExec('createLink', url);
+    }
+
+    function setWordMargins(padding) {
+      document.getElementById('word-editor').style.padding = padding;
+    }
+
+    function setWordLineHeight(lh) {
+      document.getElementById('word-editor').style.lineHeight = lh;
+    }
+
+    function setWordPageColor(color) {
+      document.getElementById('word-editor').style.backgroundColor = color;
+    }
+
+    function setWordZoom(val) {
+      document.getElementById('word-zoom-label').textContent = `${val}%`;
+      document.getElementById('word-editor').style.transform = `scale(${val / 100})`;
+    }
+
+    function updateWordStats() {
+      const text = document.getElementById('word-editor').innerText.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const chars = text.length;
+      document.getElementById('word-count-display').textContent = `ពាក្យ៖ ${words} | តួអក្សរ៖ ${chars}`;
+    }
+
+    function showWordStats() {
+      const text = document.getElementById('word-editor').innerText.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      showToast(`ឯកសារមាន ${words} ពាក្យ និង ${text.length} តួអក្សរ`, 'info');
+    }
+
+    function exportWordDoc() {
+      const title = document.getElementById('doc-title-input').value.trim() || 'document';
+      const content = document.getElementById('word-editor').innerHTML;
+      const docHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{font-family:'Kantumruy Pro','Noto Sans Khmer',sans-serif;line-height:1.7;}</style></head><body>${content}</body></html>`;
+      const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${title}.doc`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('បានទាញយកឯកសារ .DOC ជោគជ័យ', 'success');
+    }
+
+    // =========================================================================
+    // 5. DIGITAL BLUE-INK SIGNATURE PAD
+    // =========================================================================
+    function initSignaturePad() {
+      sigCanvas = document.getElementById('signature-canvas');
+      sigCtx = sigCanvas.getContext('2d');
+      sigCtx.strokeStyle = '#1D4ED8'; // Crisp Blue Ink
+      sigCtx.lineWidth = 2.6;
+      sigCtx.lineCap = 'round';
+      sigCtx.lineJoin = 'round';
+
+      const getPos = (e) => {
+        const rect = sigCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (sigCanvas.width / rect.width),
+          y: (clientY - rect.top) * (sigCanvas.height / rect.height)
+        };
+      };
+
+      const start = (e) => { isDrawingSig = true; const p = getPos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); e.preventDefault(); };
+      const move = (e) => { if (!isDrawingSig) return; const p = getPos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); e.preventDefault(); };
+      const end = () => { isDrawingSig = false; };
+
+      sigCanvas.addEventListener('mousedown', start);
+      sigCanvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      sigCanvas.addEventListener('touchstart', start, { passive: false });
+      sigCanvas.addEventListener('touchmove', move, { passive: false });
+      sigCanvas.addEventListener('touchend', end);
+    }
+
+    function openSignatureModal() { document.getElementById('signature-modal').classList.remove('hidden'); }
+    function closeSignatureModal() { document.getElementById('signature-modal').classList.add('hidden'); }
+    function clearSignaturePad() { sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height); }
+    function insertSignatureIntoWord() {
+      const dataUrl = sigCanvas.toDataURL('image/png');
+      wordExec('insertHTML', `<div style="margin:8px 0;"><img src="${dataUrl}" alt="ហត្ថលេខា" style="height:68px;width:auto;"/></div>`);
+      closeSignatureModal();
+      clearSignaturePad();
+      showToast('បានបញ្ចូលហត្ថលេខាក្នុងឯកសារ', 'success');
+    }
+
+    // =========================================================================
+    // 6. EXCEL SPREADSHEET ENGINE
+    // =========================================================================
+    function colLetter(idx) { return String.fromCharCode(65 + idx); }
+
+    function initExcelGrid() { renderExcelGrid(); }
+
+    function loadExcelData(dataObj) {
+      excelData = { ...dataObj };
+      renderExcelGrid();
+    }
+
+    function renderExcelGrid() {
+      const table = document.getElementById('excel-table');
+      let html = '<thead><tr><th class="excel-row-header"></th>';
+      for (let c = 0; c < COLS; c++) html += `<th>${colLetter(c)}</th>`;
+      html += '</tr></thead><tbody>';
+
+      for (let r = 1; r <= ROWS; r++) {
+        html += `<tr><td class="excel-row-header">${r}</td>`;
+        for (let c = 0; c < COLS; c++) {
+          const ref = `${colLetter(c)}${r}`;
+          const raw = excelData[ref] ?? '';
+          const val = evaluateCell(raw);
+          const styleObj = excelStyles[ref] || {};
+          const css = `font-weight:${styleObj.bold ? '700' : '400'};font-style:${styleObj.italic ? 'italic' : 'normal'};text-align:${styleObj.align || 'left'};`;
+          html += `<td data-ref="${ref}" style="${css}" class="excel-cell ${ref === selectedCell ? 'selected' : ''}"
+            onclick="selectExcelCell('${ref}')" ondblclick="editExcelCellInline(this, '${ref}')">${formatDisplayVal(val, styleObj.currency)}</td>`;
+        }
+        html += '</tr>';
+      }
+      html += '</tbody>';
+      table.innerHTML = html;
+      updateFormulaBar();
+    }
+
+    function selectExcelCell(ref) {
+      selectedCell = ref;
+      document.querySelectorAll('.excel-cell').forEach(td => td.classList.toggle('selected', td.dataset.ref === ref));
+      updateFormulaBar();
+    }
+
+    function updateFormulaBar() {
+      document.getElementById('excel-active-ref').textContent = selectedCell;
+      document.getElementById('excel-formula-input').value = excelData[selectedCell] ?? '';
+    }
+
+    function applyFormulaInput() {
+      const val = document.getElementById('excel-formula-input').value;
+      excelData[selectedCell] = val;
+      renderExcelGrid();
+    }
+
+    function editExcelCellInline(td, ref) {
+      selectExcelCell(ref);
+      const input = document.getElementById('excel-formula-input');
+      input.focus();
+    }
+
+    function formatDisplayVal(val, currency) {
+      if (currency && !isNaN(Number(val)) && val !== '') {
+        return Number(val).toLocaleString('en-US') + ' ' + currency;
+      }
+      return val;
+    }
+
+    function evaluateCell(raw, depth = 0) {
+      if (typeof raw !== 'string' || !raw.startsWith('=') || depth > 5) return raw;
+      try {
+        let expr = raw.slice(1).toUpperCase().trim();
+        // Range functions: SUM, AVERAGE, MIN, MAX, COUNT
+        expr = expr.replace(/(SUM|AVERAGE|MIN|MAX|COUNT)\(([A-L]\d+):([A-L]\d+)\)/g, (_, fn, start, end) => {
+          const vals = getRangeValues(start, end);
+          if (fn === 'SUM') return vals.reduce((a, b) => a + b, 0);
+          if (fn === 'AVERAGE') return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+          if (fn === 'MIN') return vals.length ? Math.min(...vals) : 0;
+          if (fn === 'MAX') return vals.length ? Math.max(...vals) : 0;
+          if (fn === 'COUNT') return vals.length;
+          return 0;
+        });
+        // Cell references
+        expr = expr.replace(/\b([A-L]\d+)\b/g, (ref) => {
+          const v = Number(evaluateCell(excelData[ref] ?? 0, depth + 1));
+          return isNaN(v) ? 0 : v;
+        });
+        // Safe arithmetic evaluation
+        if (/^[0-9+\-*/().\s]+$/.test(expr)) {
+          const res = Function(`"use strict";return (${expr})`)();
+          return Number.isFinite(res) ? Math.round(res * 100) / 100 : '#ERR';
+        }
+        return '#ERR';
+      } catch {
+        return '#ERR';
+      }
+    }
+
+    function getRangeValues(startRef, endRef) {
+      const c1 = startRef.charCodeAt(0) - 65, r1 = parseInt(startRef.slice(1), 10);
+      const c2 = endRef.charCodeAt(0) - 65, r2 = parseInt(endRef.slice(1), 10);
+      const nums = [];
+      for (let c = Math.min(c1, c2); c <= Math.max(c1, c2); c++) {
+        for (let r = Math.min(r1, r2); r <= Math.max(r1, r2); r++) {
+          const v = Number(evaluateCell(excelData[`${colLetter(c)}${r}`] ?? ''));
+          if (!isNaN(v) && (excelData[`${colLetter(c)}${r}`] !== undefined && excelData[`${colLetter(c)}${r}`] !== '')) nums.push(v);
+        }
+      }
+      return nums;
+    }
+
+    function excelFormat(prop) {
+      excelStyles[selectedCell] = excelStyles[selectedCell] || {};
+      excelStyles[selectedCell][prop] = !excelStyles[selectedCell][prop];
+      renderExcelGrid();
+    }
+    function excelAlign(align) {
+      excelStyles[selectedCell] = excelStyles[selectedCell] || {};
+      excelStyles[selectedCell].align = align;
+      renderExcelGrid();
+    }
+    function excelCurrency(sym) {
+      excelStyles[selectedCell] = excelStyles[selectedCell] || {};
+      excelStyles[selectedCell].currency = excelStyles[selectedCell].currency === sym ? null : sym;
+      renderExcelGrid();
+    }
+    function insertAutoSum() {
+      const col = selectedCell[0];
+      const row = parseInt(selectedCell.slice(1), 10);
+      if (row > 1) {
+        excelData[selectedCell] = `=SUM(${col}1:${col}${row - 1})`;
+        renderExcelGrid();
+      }
+    }
+    function addExcelRow() { ROWS += 5; renderExcelGrid(); showToast('បានបន្ថែម ៥ ជួរទៀត', 'success'); }
+
+    function exportExcelCSV() {
+      let csv = '';
+      for (let r = 1; r <= ROWS; r++) {
+        const row = [];
+        for (let c = 0; c < COLS; c++) {
+          const ref = `${colLetter(c)}${r}`;
+          row.push(`"${String(evaluateCell(excelData[ref] ?? '')).replace(/"/g, '""')}"`);
+        }
+        csv += row.join(',') + '\n';
+      }
+      const blob = new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${document.getElementById('doc-title-input').value.trim() || 'sheet'}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('បាននាំចេញ CSV ជោគជ័យ', 'success');
+    }
+
+    // =========================================================================
+    // 7. POWERPOINT PRESENTATION LOGIC
+    // =========================================================================
+    const SLIDE_THEMES = {
+      light: 'bg-white text-gray-900 border border-gray-200',
+      blue: 'bg-gradient-to-br from-[#0F2C59] via-[#185ABD] to-[#3B82F6] text-white',
+      orange: 'bg-gradient-to-br from-[#7C2D12] via-[#C43E1C] to-[#F97316] text-white',
+      emerald: 'bg-gradient-to-br from-[#064E3B] via-[#107C41] to-[#10B981] text-white'
+    };
+
+    function renderSlides() {
+      const thumbs = document.getElementById('ppt-thumbnails');
+      thumbs.innerHTML = slides.map((s, i) => `
+        <button onclick="selectSlide(${i})" class="shrink-0 w-36 md:w-full text-left rounded-lg overflow-hidden border-2 transition ${i === currentSlideIdx ? 'border-ppt shadow-md' : 'border-transparent opacity-80 hover:opacity-100'}">
+          <div class="aspect-video p-2 flex flex-col justify-center ${SLIDE_THEMES[s.theme || 'light']}">
+            <p class="text-[9px] font-bold truncate">${s.title || 'ស្លាយ'}</p>
+            <p class="text-[7px] opacity-80 line-clamp-2 mt-0.5">${s.subtitle || ''}</p>
+          </div>
+          <div class="bg-white dark:bg-gray-800 text-[9px] px-2 py-0.5 text-gray-500">ស្លាយ ${i + 1}</div>
+        </button>
+      `).join('');
+
+      const active = slides[currentSlideIdx];
+      const canvas = document.getElementById('ppt-canvas');
+      canvas.className = `slide-canvas w-full max-w-4xl flex flex-col justify-center p-8 sm:p-14 transition-all ${SLIDE_THEMES[active.theme || 'light']}`;
+      document.getElementById('slide-title-el').innerText = active.title;
+      document.getElementById('slide-subtitle-el').innerText = active.subtitle;
+    }
+
+    function selectSlide(i) { currentSlideIdx = i; renderSlides(); }
+    function saveSlideEdits() {
+      slides[currentSlideIdx].title = document.getElementById('slide-title-el').innerText;
+      slides[currentSlideIdx].subtitle = document.getElementById('slide-subtitle-el').innerText;
+    }
+    function addSlide() {
+      slides.push({ title: `ចំណងជើងស្លាយ ${slides.length + 1}`, subtitle: 'សរសេរខ្លឹមសារនៅទីនេះ...', theme: 'light' });
+      currentSlideIdx = slides.length - 1;
+      renderSlides();
+    }
+    function duplicateSlide() {
+      slides.splice(currentSlideIdx + 1, 0, { ...slides[currentSlideIdx] });
+      currentSlideIdx++;
+      renderSlides();
+    }
+    function deleteSlide() {
+      if (slides.length <= 1) return showToast('ត្រូវមានស្លាយយ៉ាងតិច ១', 'error');
+      slides.splice(currentSlideIdx, 1);
+      currentSlideIdx = Math.max(0, currentSlideIdx - 1);
+      renderSlides();
+    }
+    function setSlideTheme(theme) { slides[currentSlideIdx].theme = theme; renderSlides(); }
+
+    let ssIdx = 0;
+    function startSlideshow() {
+      ssIdx = currentSlideIdx;
+      document.getElementById('slideshow-overlay').classList.remove('hidden');
+      renderSlideshowFrame();
+    }
+    function renderSlideshowFrame() {
+      const s = slides[ssIdx];
+      const stage = document.getElementById('slideshow-stage');
+      stage.className = `slide-canvas w-full max-w-6xl flex flex-col justify-center p-10 sm:p-20 ${SLIDE_THEMES[s.theme || 'light']}`;
+      document.getElementById('ss-title').innerText = s.title;
+      document.getElementById('ss-subtitle').innerText = s.subtitle;
+      document.getElementById('ss-counter').textContent = `${ssIdx + 1} / ${slides.length}`;
+    }
+    function nextSlideShow() { if (ssIdx < slides.length - 1) { ssIdx++; renderSlideshowFrame(); } }
+    function prevSlideShow() { if (ssIdx > 0) { ssIdx--; renderSlideshowFrame(); } }
+    function exitSlideshow() { document.getElementById('slideshow-overlay').classList.add('hidden'); }
+
+    // =========================================================================
+    // 8. KHMER AI COPILOT (Gemini API Integration)
+    // =========================================================================
+    function toggleCopilot() {
+      document.getElementById('copilot-panel').classList.toggle('hidden');
+    }
+
+    function openCopilotWithPrompt(promptText) {
+      document.getElementById('copilot-panel').classList.remove('hidden');
+      sendCopilotPrompt(promptText);
+    }
+
+    async function sendCopilotPrompt(customPrompt = null) {
+      const input = document.getElementById('copilot-input');
+      const text = (customPrompt || input.value).trim();
+      if (!text) return;
+      input.value = '';
+
+      const box = document.getElementById('copilot-messages');
+      box.innerHTML += `<div class="bg-indigo-600 text-white p-3 rounded-xl rounded-tr-none ml-6">${text}</div>`;
+      const loadingId = 'ai-load-' + Date.now();
+      box.innerHTML += `<div id="${loadingId}" class="bg-gray-100 dark:bg-white/10 p-3 rounded-xl rounded-tl-none text-gray-500"><i class="fa-solid fa-spinner fa-spin mr-1"></i> កំពុងគិត...</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: 'អ្នកគឺជា Khmer AI Copilot របស់កម្មវិធី ខ្មែរ Office 2026។ សូមឆ្លើយជាភាសាខ្មែរយ៉ាងសុភាព ច្បាស់លាស់ និងខ្លីល្មមងាយយល់។' }] },
+            contents: [{ parts: [{ text }] }]
+          })
+        });
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'សូមអភ័យទោស មិនអាចទទួលចម្លើយបានទេ។';
+        document.getElementById(loadingId).innerHTML = reply.replace(/\n/g, '<br/>');
+      } catch (e) {
+        document.getElementById(loadingId).innerHTML = 'សូមអភ័យទោស មិនអាចភ្ជាប់ទៅសេវា AI បានទេនៅពេលនេះ។';
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // =========================================================================
+    // 9. MODALS & PWA SETUP
+    // =========================================================================
+    function openPwaModal() { document.getElementById('pwa-modal').classList.remove('hidden'); }
+    function closePwaModal() { document.getElementById('pwa-modal').classList.add('hidden'); }
+    function openAccountModal() { document.getElementById('account-modal').classList.remove('hidden'); }
+    function closeAccountModal() { document.getElementById('account-modal').classList.add('hidden'); }
+
+    // =========================================================================
+    // 10. UNIVERSAL FILE IMPORTER (MS Office / WPS / Canva / PDF / Images)
+    // =========================================================================
+    function triggerFileImport() {
+      document.getElementById('universal-file-input').click();
+    }
+
+    async function handleUniversalFileImport(file) {
+      if (!file) return;
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      const baseTitle = file.name.replace(/\.[^/.]+$/, '');
+      document.getElementById('doc-title-input').value = baseTitle;
+      showToast(`កំពុងអានឯកសារ "${file.name}"...`, 'info');
+
+      try {
+        // 1. Word (.docx) from Microsoft Word, WPS Writer, Canva Docs
+        if (ext === 'docx') {
+          const arrayBuffer = await file.arrayBuffer();
+          const result = await mammoth.convertToHtml({ arrayBuffer });
+          currentDocId = 'imp-' + Date.now();
+          document.getElementById('word-editor').innerHTML = result.value || '<p></p>';
+          updateWordStats();
+          switchApp('word');
+          showToast('បានបើកឯកសារ .docx ដោយរក្សាទ្រង់ទ្រាយរួចរាល់!', 'success');
+        }
+        // 2. Excel (.xlsx, .xls, .csv) from Microsoft Excel, WPS Spreadsheets
+        else if (['xlsx', 'xls', 'csv'].includes(ext)) {
+          const arrayBuffer = await file.arrayBuffer();
+          const workbook = XLSX.read(arrayBuffer, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const jsonRows = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+          const newData = {};
+          const maxRows = Math.min(jsonRows.length, 60);
+          ROWS = Math.max(30, maxRows + 5);
+          for (let r = 0; r < maxRows; r++) {
+            const row = jsonRows[r] || [];
+            for (let c = 0; c < Math.min(row.length, COLS); c++) {
+              if (row[c] !== undefined && row[c] !== null && row[c] !== '') {
+                newData[`${colLetter(c)}${r + 1}`] = String(row[c]);
+              }
+            }
+          }
+          currentDocId = 'imp-' + Date.now();
+          loadExcelData(newData);
+          switchApp('excel');
+          showToast('បាននាំចូលតារាង Excel/WPS ជោគជ័យ!', 'success');
+        }
+        // 3. PDF / Canva PDF / High-Res Images (Exact Fidelity 100%)
+        else if (['pdf', 'png', 'jpg', 'jpeg', 'webp'].includes(ext)) {
+          const blobUrl = URL.createObjectURL(file);
+          document.getElementById('viewer-file-name').textContent = file.name;
+          const container = document.getElementById('viewer-content');
+          if (ext === 'pdf') {
+            container.innerHTML = `<iframe src="${blobUrl}" class="w-full h-full rounded-lg bg-white shadow-2xl border-0"></iframe>`;
+          } else {
+            container.innerHTML = `<img src="${blobUrl}" alt="${file.name}" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl" />`;
+          }
+          switchApp('viewer');
+          showToast('បង្ហាញឯកសារទម្រង់ដើម 100% មិនខូចទ្រង់ទ្រាយ', 'success');
+        }
+        // 4. HTML / Text / Legacy .doc
+        else if (['html', 'htm', 'txt', 'doc'].includes(ext)) {
+          const text = await file.text();
+          currentDocId = 'imp-' + Date.now();
+          document.getElementById('word-editor').innerHTML =
+            ext === 'txt' ? `<p>${text.replace(/\n/g, '<br/>')}</p>` : text;
+          updateWordStats();
+          switchApp('word');
+          showToast('បានបើកឯកសារជោគជ័យ!', 'success');
+        } else {
+          showToast('សូមនាំចូលឯកសារប្រភេទ .docx, .xlsx, .csv, .pdf ឬរូបភាពពី Canva/WPS', 'info');
+        }
+      } catch (err) {
+        console.error('Import error:', err);
+        showToast('មានបញ្ហាក្នុងការអានឯកសារនេះ។ សូមសាកល្បងរក្សាទុកជា .pdf ឬ .docx', 'error');
+      }
+    }
+
+    function setupPwaListener() {
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+    }
+  </script>
+</body>
+</html>
