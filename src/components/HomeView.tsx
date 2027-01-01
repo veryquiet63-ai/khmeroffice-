@@ -67,7 +67,7 @@ export function HomeView({
               កន្លែងធ្វើការឯកសារខ្មែរ រក្សាទម្រង់ដើម និងរូបមន្តពេញលេញ
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              បើក និងកែប្រែឯកសារ Word (.docx), Excel (.xlsx/.csv), Slides (.pptx) និង PDF ដោយគាំទ្ររូបមន្ត 300+ មុខងារ ពហុសន្លឹក និងការរក្សាទុកក្នុងឧបករណ៍ផ្ទាល់។
+              បើក និងកែប្រែឯកសារ Word (.docx), Excel (.xlsx/.xlsm/.csv), Slides (.pptx) និង PDF ដោយគាំទ្ររូបមន្ត Excel 2026 (XLOOKUP, FILTER, UNIQUE, IFS...), ក្រាហ្វ, Macro VBA inspector និងការរក្សាទុកក្នុងឧបករណ៍ផ្ទាល់។
             </p>
           </div>
 
@@ -277,7 +277,7 @@ export function HomeView({
         {/* Supported Formats Footer Note */}
         <footer className="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2 pb-4">
           <span>
-            ទម្រង់ឯកសារដែលគាំទ្រ: .docx · .xlsx · .xls · .csv · .ods · .pptx · .pdf · .html · .txt · PNG/JPG
+            ទម្រង់ឯកសារដែលគាំទ្រ: .docx · .xlsx · .xlsm · .xls · .csv · .ods · .pptx · .pdf · .html · .txt · PNG/JPG
           </span>
           <span>អាចទាញទម្លាក់ឯកសារចូលកម្មវិធីបានផ្ទាល់</span>
         </footer>

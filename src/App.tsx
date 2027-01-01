@@ -291,7 +291,7 @@ export default function App() {
       // 2. Excel / Spreadsheets (.xlsx, .xls, .xlsm, .ods, .csv, .tsv)
       if (['xlsx', 'xls', 'xlsm', 'ods', 'csv', 'tsv'].includes(ext)) {
         const buffer = await file.arrayBuffer();
-        const workbook = parseWorkbookBuffer(buffer);
+        const workbook = await parseWorkbookBuffer(buffer, ext);
         const doc: OfficeDocument = {
           id: `imp-${Date.now()}`,
           kind: 'excel',
@@ -303,7 +303,15 @@ export default function App() {
         };
         openDocument(doc);
         persistDoc(doc, true);
-        notify(`បានបើកតារាង ${workbook.sheets.length} សន្លឹក ជាមួយរូបមន្តពេញលេញ`, 'success');
+        if (workbook.macros?.hasMacros) {
+          const modCount = workbook.macros.modules.length;
+          notify(
+            `បានបើក .XLSM (${workbook.sheets.length} សន្លឹក) · រកឃើញ VBA Macro (${modCount} ម៉ូឌុល) និងរក្សាទុកពេលនាំចេញ`,
+            'success'
+          );
+        } else {
+          notify(`បានបើកតារាង ${workbook.sheets.length} សន្លឹក ជាមួយរូបមន្ត Excel 2026`, 'success');
+        }
         return;
       }
 
@@ -650,7 +658,7 @@ export default function App() {
         <div className="no-print fixed inset-0 z-[80] bg-[#185ABD]/90 text-white flex flex-col items-center justify-center gap-3 pointer-events-none">
           <FolderOpen className="w-12 h-12" />
           <p className="text-lg font-semibold">ទម្លាក់ឯកសារនៅទីនេះដើម្បីបើក</p>
-          <p className="text-xs text-white/80">.docx · .xlsx · .csv · .pptx · .pdf · រូបភាព</p>
+          <p className="text-xs text-white/80">.docx · .xlsx · .xlsm · .csv · .pptx · .pdf · រូបភាព</p>
         </div>
       )}
 
